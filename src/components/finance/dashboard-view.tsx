@@ -182,106 +182,120 @@ export function DashboardView({ profile, snapshot }: DashboardViewProps) {
         </Card>
       )}
 
-      {/* KPI Row */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center justify-between">
-              <span>Saldo total</span>
-              <Landmark className="h-4 w-4 text-muted-foreground" />
-            </CardDescription>
-            <CardTitle className="text-2xl font-mono tabular-nums">
-              {formatBRL(metrics.totalBalanceCents)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-xs text-muted-foreground">
+      {/* Bento Hero + KPI Row */}
+      <div className="grid gap-4 lg:grid-cols-12">
+        {/* Hero Card: Livre para gastar */}
+        <div className="lg:col-span-5 skin-hero p-6 text-white flex flex-col justify-between min-h-[190px]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/90">
+              <Wallet className="h-4 w-4" />
+              Disponível para gastar
+            </span>
+            <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-xs">
               {snapshot.accounts.filter((a) => !a.is_archived).length} conta(s) ativa(s)
-            </p>
-          </CardContent>
-        </Card>
+            </span>
+          </div>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center justify-between">
-              <span>Disponível para gastar</span>
-              <Wallet className="h-4 w-4 text-primary" />
-            </CardDescription>
-            <CardTitle
-              className={`text-2xl font-mono tabular-nums ${
-                metrics.availableToSpendCents < 0 ? "text-destructive" : "text-primary"
-              }`}
-            >
+          <div className="my-3">
+            <p className="text-3xl sm:text-4xl font-bold font-mono tabular-nums tracking-tight">
               {formatBRL(metrics.availableToSpendCents)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-xs text-muted-foreground">
-              Desconta {formatBRL(metrics.pendingExpensesCents + metrics.openInvoicesCents)} previstos
             </p>
-          </CardContent>
-        </Card>
+            <p className="mt-1 text-xs text-white/85 font-mono tabular-nums">
+              Saldo total {formatBRL(metrics.totalBalanceCents)} · Previstos{" "}
+              {formatBRL(metrics.pendingExpensesCents + metrics.openInvoicesCents)}
+            </p>
+          </div>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center justify-between">
-              <span>Receitas do mês</span>
-              <ArrowUpRight className="h-4 w-4 text-emerald-600" />
-            </CardDescription>
-            <CardTitle className="text-2xl font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
-              {formatBRL(metrics.monthIncomeCents)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-xs text-muted-foreground">
-              {metrics.incomeDeltaPercent === null
-                ? "Sem base no mês anterior"
-                : `${metrics.incomeDeltaPercent >= 0 ? "+" : ""}${metrics.incomeDeltaPercent}% vs mês anterior`}
-            </p>
-          </CardContent>
-        </Card>
+          <div className="flex flex-wrap gap-2 text-xs">
+            <span className="rounded-full bg-white/15 px-3 py-1 font-mono tabular-nums">
+              Receitas {formatBRL(metrics.monthIncomeCents)}
+            </span>
+            <span className="rounded-full bg-white/15 px-3 py-1 font-mono tabular-nums">
+              Despesas {formatBRL(metrics.monthExpenseCents)}
+            </span>
+          </div>
+        </div>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center justify-between">
-              <span>Despesas do mês</span>
-              <ArrowDownRight className="h-4 w-4 text-destructive" />
-            </CardDescription>
-            <CardTitle className="text-2xl font-mono tabular-nums text-destructive">
-              {formatBRL(metrics.monthExpenseCents)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-xs text-muted-foreground">
-              {metrics.expenseDeltaPercent === null
-                ? "Sem base no mês anterior"
-                : `${metrics.expenseDeltaPercent >= 0 ? "+" : ""}${metrics.expenseDeltaPercent}% vs mês anterior`}
-            </p>
-          </CardContent>
-        </Card>
+        {/* 4 Compact Bento Metric Cards */}
+        <div className="lg:col-span-7 grid gap-4 sm:grid-cols-2">
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription className="flex items-center justify-between">
+                <span>Saldo total das contas</span>
+                <Landmark className="h-4 w-4 text-primary" />
+              </CardDescription>
+              <CardTitle className="text-2xl font-mono tabular-nums">
+                {formatBRL(metrics.totalBalanceCents)}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-xs text-muted-foreground">
+                Consolidado de todas as contas ativas
+              </p>
+            </CardContent>
+          </Card>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center justify-between">
-              <span>Resultado do mês</span>
-              <TrendingUp className="h-4 w-4 text-muted-foreground" />
-            </CardDescription>
-            <CardTitle
-              className={`text-2xl font-mono tabular-nums ${
-                metrics.monthResultCents >= 0
-                  ? "text-emerald-600 dark:text-emerald-400"
-                  : "text-destructive"
-              }`}
-            >
-              {formatBRL(metrics.monthResultCents)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-xs text-muted-foreground">
-              {metrics.monthResultCents >= 0 ? "Superávit no período" : "Déficit no período"}
-            </p>
-          </CardContent>
-        </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription className="flex items-center justify-between">
+                <span>Resultado do mês</span>
+                <TrendingUp className="h-4 w-4 text-primary" />
+              </CardDescription>
+              <CardTitle
+                className={`text-2xl font-mono tabular-nums ${
+                  metrics.monthResultCents >= 0
+                    ? "text-emerald-600 dark:text-emerald-400"
+                    : "text-destructive"
+                }`}
+              >
+                {formatBRL(metrics.monthResultCents)}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-xs text-muted-foreground">
+                {metrics.monthResultCents >= 0 ? "Superávit no período" : "Déficit no período"}
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription className="flex items-center justify-between">
+                <span>Receitas do mês</span>
+                <ArrowUpRight className="h-4 w-4 text-emerald-600" />
+              </CardDescription>
+              <CardTitle className="text-2xl font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+                {formatBRL(metrics.monthIncomeCents)}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-xs text-muted-foreground">
+                {metrics.incomeDeltaPercent === null
+                  ? "Sem base no mês anterior"
+                  : `${metrics.incomeDeltaPercent >= 0 ? "+" : ""}${metrics.incomeDeltaPercent}% vs mês anterior`}
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription className="flex items-center justify-between">
+                <span>Despesas do mês</span>
+                <ArrowDownRight className="h-4 w-4 text-destructive" />
+              </CardDescription>
+              <CardTitle className="text-2xl font-mono tabular-nums text-destructive">
+                {formatBRL(metrics.monthExpenseCents)}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-xs text-muted-foreground">
+                {metrics.expenseDeltaPercent === null
+                  ? "Sem base no mês anterior"
+                  : `${metrics.expenseDeltaPercent >= 0 ? "+" : ""}${metrics.expenseDeltaPercent}% vs mês anterior`}
+              </p>
+            </CardContent>
+          </Card>
+        </div>
       </div>
 
       {/* Charts Grid */}
@@ -313,8 +327,8 @@ export function DashboardView({ profile, snapshot }: DashboardViewProps) {
                   <YAxis fontSize={12} tickFormatter={(v: number) => formatCompactBRL(v * 100)} />
                   <Tooltip formatter={(v: number) => formatBRL(v * 100)} />
                   <Legend />
-                  <Bar dataKey="Receitas" fill="#059669" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Despesas" fill="#EF4444" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Receitas" fill="#00B884" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="Despesas" fill="#FB7185" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </CardContent>
@@ -387,10 +401,10 @@ export function DashboardView({ profile, snapshot }: DashboardViewProps) {
                   <Area
                     type="monotone"
                     dataKey="Saldo"
-                    stroke="#059669"
-                    fill="#059669"
-                    fillOpacity={0.15}
-                    strokeWidth={2}
+                    stroke="#00B884"
+                    fill="#00B884"
+                    fillOpacity={0.18}
+                    strokeWidth={2.5}
                   />
                 </AreaChart>
               </ResponsiveContainer>

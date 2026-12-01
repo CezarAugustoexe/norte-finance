@@ -1,0 +1,14 @@
+.git
+node_modules
+.next
+.env.local
+.env*.local
+tests
+playwright-report
+test-results
+supabase
+README.md
+AGENTS.md
+netlify.toml
+playwright.config.ts
+vitest.config.ts

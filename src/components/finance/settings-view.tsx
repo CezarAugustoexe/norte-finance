@@ -5,12 +5,13 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, Save, ShieldCheck } from "lucide-react";
+import { Loader2, Palette, Save, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import type { Profile } from "@/types/database";
 import { profileSchema } from "@/lib/validations";
 import { updateProfileAction } from "@/app/actions/finance";
+import { useSkin } from "@/components/skin-provider";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,6 +24,7 @@ type ProfileValues = z.infer<typeof profileSchema>;
 export function SettingsView({ profile }: { profile: Profile }) {
   const router = useRouter();
   const { theme, setTheme } = useTheme();
+  const { skin, setSkin } = useSkin();
   const [submitting, setSubmitting] = React.useState(false);
 
   const form = useForm<ProfileValues>({
@@ -112,20 +114,78 @@ export function SettingsView({ profile }: { profile: Profile }) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Aparência</CardTitle>
-          <CardDescription>Escolha o tema visual de sua preferência.</CardDescription>
+          <CardTitle className="flex items-center gap-2">
+            <Palette className="h-4 w-4 text-primary" />
+            Estilo visual & aparência
+          </CardTitle>
+          <CardDescription>
+            Alterne entre o visual jovem <strong>Pulse Mint</strong> e o tema clássico salvo{" "}
+            <strong>banco-retro</strong>, além do modo Claro/Escuro.
+          </CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-wrap gap-2">
-          {(["light", "dark", "system"] as const).map((t) => (
-            <Button
-              key={t}
-              variant={theme === t ? "default" : "outline"}
-              size="sm"
-              onClick={() => setTheme(t)}
+        <CardContent className="space-y-4">
+          <div className="grid sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setSkin("pulse-mint");
+                toast.success("Visual Pulse Mint ativado!");
+              }}
+              className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                skin === "pulse-mint"
+                  ? "border-primary bg-accent/60 ring-2 ring-primary/20"
+                  : "border-border bg-card hover:bg-secondary/50"
+              }`}
             >
-              {t === "light" ? "Claro" : t === "dark" ? "Escuro" : "Sistema"}
-            </Button>
-          ))}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="h-3.5 w-3.5 rounded-full bg-[#00B884]" />
+                  <span className="text-sm font-semibold">Pulse Mint</span>
+                </div>
+                {skin === "pulse-mint" && <Badge variant="success">Ativo</Badge>}
+              </div>
+              <p className="text-xs text-muted-foreground mt-1.5">
+                Neo-fintech leve, menta vibrante + lima e cantos suaves.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSkin("banco-retro");
+                toast.success("Visual banco-retro ativado!");
+              }}
+              className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                skin === "banco-retro"
+                  ? "border-primary bg-accent/60 ring-2 ring-primary/20"
+                  : "border-border bg-card hover:bg-secondary/50"
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="h-3.5 w-3.5 rounded-full bg-[#0F172A]" />
+                  <span className="text-sm font-semibold">banco-retro</span>
+                </div>
+                {skin === "banco-retro" && <Badge variant="secondary">Ativo</Badge>}
+              </div>
+              <p className="text-xs text-muted-foreground mt-1.5">
+                Visual clássico original salvo (Slate + Esmeralda, mais sóbrio).
+              </p>
+            </button>
+          </div>
+
+          <div className="flex flex-wrap gap-2 pt-2 border-t border-border">
+            {(["light", "dark", "system"] as const).map((t) => (
+              <Button
+                key={t}
+                variant={theme === t ? "default" : "outline"}
+                size="sm"
+                onClick={() => setTheme(t)}
+              >
+                {t === "light" ? "Claro" : t === "dark" ? "Escuro" : "Sistema"}
+              </Button>
+            ))}
+          </div>
         </CardContent>
       </Card>
 

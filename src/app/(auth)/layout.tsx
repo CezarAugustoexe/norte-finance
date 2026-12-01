@@ -4,9 +4,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-background">
       {/* Left branding panel */}
-      <div className="hidden lg:flex flex-col justify-between bg-slate-950 text-slate-50 p-12 border-r border-slate-800">
+      <div className="hidden lg:flex flex-col justify-between skin-hero !rounded-none text-white p-12">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500 text-slate-950">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 backdrop-blur-xs text-white">
             <Compass className="h-5 w-5" />
           </div>
           <span className="text-lg font-semibold tracking-tight">Norte Finance</span>
@@ -17,7 +17,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             <h1 className="text-3xl font-semibold tracking-tight leading-tight">
               Clareza absoluta sobre cada real da sua vida financeira.
             </h1>
-            <p className="text-slate-400 text-sm leading-relaxed">
+            <p className="text-white/85 text-sm leading-relaxed">
               Contas bancárias, cartões de crédito com parcelamentos precisos,
               orçamentos mensais, metas e patrimônio consolidado em um só lugar.
             </p>
@@ -25,34 +25,34 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
           <div className="space-y-4">
             <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
                 <Wallet className="h-4 w-4" />
               </div>
               <div>
                 <p className="text-sm font-medium">Dinheiro livre para gastar</p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-white/80">
                   Visualize saldo real descontando compromissos pendentes e faturas abertas.
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
                 <TrendingUp className="h-4 w-4" />
               </div>
               <div>
                 <p className="text-sm font-medium">Cálculos em centavos exatos</p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-white/80">
                   Sem erros de arredondamento em parcelas, faturas e transferências.
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
                 <ShieldCheck className="h-4 w-4" />
               </div>
               <div>
                 <p className="text-sm font-medium">Isolamento total por usuário (RLS)</p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-white/80">
                   Seus dados financeiros protegidos no PostgreSQL com Row Level Security.
                 </p>
               </div>
@@ -60,7 +60,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
 
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-white/70">
           Norte Finance · BRL (pt-BR) · America/Sao_Paulo
         </p>
       </div>

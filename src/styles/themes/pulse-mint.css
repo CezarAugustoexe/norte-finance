@@ -1,0 +1,56 @@
+/* =============================================================================
+ * Tema padrão: pulse-mint (Neo-Fintech Jovem & Leve)
+ * ============================================================================= */
+
+:root,
+[data-skin="pulse-mint"] {
+  --background: #f3faf7;
+  --foreground: #0b2520;
+  --card: #ffffff;
+  --card-foreground: #0b2520;
+  --popover: #ffffff;
+  --popover-foreground: #0b2520;
+  --primary: #00b884;
+  --primary-foreground: #ffffff;
+  --secondary: #e7f7f0;
+  --secondary-foreground: #0b2520;
+  --muted: #eaf6f1;
+  --muted-foreground: #53756c;
+  --accent: #dcfce7;
+  --accent-foreground: #065f46;
+  --destructive: #f43f5e;
+  --destructive-foreground: #ffffff;
+  --border: #d8efe5;
+  --input: #d8efe5;
+  --ring: #00b884;
+  --radius: 1.25rem;
+  --card-shadow: 0 10px 28px -14px rgba(0, 184, 132, 0.16);
+  --hero-gradient: linear-gradient(135deg, #00b884 0%, #10b981 58%, #84cc16 100%);
+}
+
+.dark,
+.dark[data-skin="pulse-mint"],
+.dark [data-skin="pulse-mint"] {
+  --background: #071512;
+  --foreground: #ecfdf5;
+  --card: #0e211d;
+  --card-foreground: #ecfdf5;
+  --popover: #0e211d;
+  --popover-foreground: #ecfdf5;
+  --primary: #2dd4bf;
+  --primary-foreground: #042f2e;
+  --secondary: #142e28;
+  --secondary-foreground: #ecfdf5;
+  --muted: #142e28;
+  --muted-foreground: #8bb3a7;
+  --accent: #134e4a;
+  --accent-foreground: #ccfbf1;
+  --destructive: #fb7185;
+  --destructive-foreground: #ffffff;
+  --border: #1d3e36;
+  --input: #1d3e36;
+  --ring: #2dd4bf;
+  --radius: 1.25rem;
+  --card-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.55);
+  --hero-gradient: linear-gradient(135deg, #059669 0%, #0d9488 58%, #65a30d 100%);
+}

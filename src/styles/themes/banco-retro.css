@@ -1,0 +1,55 @@
+/* =============================================================================
+ * Tema salvo: banco-retro (visual original do Norte Finance)
+ * Preservado para alternância a qualquer momento em Configurações.
+ * ============================================================================= */
+
+[data-skin="banco-retro"] {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #ecfdf5;
+  --accent-foreground: #065f46;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #059669;
+  --radius: 0.75rem;
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --hero-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.dark[data-skin="banco-retro"],
+.dark [data-skin="banco-retro"] {
+  --background: #090d16;
+  --foreground: #f8fafc;
+  --card: #111827;
+  --card-foreground: #f8fafc;
+  --popover: #111827;
+  --popover-foreground: #f8fafc;
+  --primary: #10b981;
+  --primary-foreground: #052e16;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #064e3b;
+  --accent-foreground: #d1fae5;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #1f2937;
+  --input: #1f2937;
+  --ring: #10b981;
+  --radius: 0.75rem;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --hero-gradient: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+}
